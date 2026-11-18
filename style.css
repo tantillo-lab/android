@@ -744,19 +744,51 @@ figcaption {
    ============================================================================ */
 
 /* Molecule title section */
+/* Two columns: molecule name on the left, bond-line image on the right */
 .molecule-title-section {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    text-align: left;
     margin-bottom: var(--spacing-xl);
     padding-bottom: var(--spacing-lg);
     border-bottom: 2px solid var(--border-color);
 }
 
+/* Bond-line structure image (same file as the molecule's tile) */
+.molecule-title-image {
+    display: block;
+    max-height: 220px;
+    max-width: 45%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* On narrow screens, stack the name above the image */
+@media (max-width: 560px) {
+    .molecule-title-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .molecule-title-image {
+        max-width: 100%;
+        max-height: 180px;
+    }
+    .molecule-page-title {
+        font-size: 2.25rem;
+        overflow-wrap: anywhere;
+    }
+}
+
 /* Molecule page title */
 .molecule-page-title {
-    font-size: 2.5rem;
+    font-size: 3.25rem;
     font-weight: bold;
     color: var(--primary-color);
-    margin-bottom: var(--spacing-md);
+    margin: 0;                     /* Vertically centred next to the image */
     border: none;                  /* Override section-heading border */
 }
 
