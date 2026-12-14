@@ -94,7 +94,7 @@ STEP 1. CHOOSE THE MOLECULE AND THE INTERACTIONS TO SHOW
     hard to visualise (lone pair -> sigma*, sigma -> empty p, pi -> pi*, etc.).
   - Decide roughly which interactions you want to show. You will pick the exact
     ones from the NBO output in Step 5, so this can be a rough idea for now.
-  - Check with the group (Dean Tantillo) before adding a molecule from
+  - Check with the group before adding a molecule from
     unpublished work - everything on the website is publicly downloadable.
 
 --------------------------------------------------------------------------------
@@ -128,11 +128,12 @@ STEP 4. RUN THE NBO CALCULATION WITH PLOT FILES (Gaussian)
 
         Title Card Required
 
-        -1 1
+        (charge) (multiplicity)
          ... (optimized coordinates) ...
-
+		empty line
         $NBO PLOT FILE=<Name> $END
-
+		2 empty lines
+		
      IMPORTANT
        - Keep the route line exactly as shown (same method/basis and NBO
          keywords as every other molecule).
@@ -201,6 +202,7 @@ STEP 6. MAKE THE WEB PAGE (all paths are inside the android folder)
           matching its ORBITAL_INTERACTIONS line, the next resetOrbitalView
           number (0, 1, 2, ...), the interaction in words, e.g.
           n(O) -> sigma*(C-O) written as  n(O) → σ*(C–O), and the energy.
+		  pi(C=O) -> pi*(C=O) written as π(C=O) → π*(C=O), and the energy.
           Cards arrange themselves two per row.
        Tip: other pages in molecule_pages\ (e.g. Acetate.html) are finished
        examples you can compare against.
